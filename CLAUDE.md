@@ -515,6 +515,8 @@ PMs should implement:
 
 **EVERY TIME you start or restart as an orchestrator, you MUST perform this check:**
 
+**First, run the tmux preflight check** in `/home/tmux/.claude/startup-routine.md` (Phase 0): systemd finished booting, socket present, server reachable, server umask `0022`. If it fails, stop and tell Human to restart WSL. Never repair the socket or umask by hand.
+
 ```bash
 # 1. Check your current tmux location
 echo "Current pane: $TMUX_PANE"

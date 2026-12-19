@@ -13,11 +13,12 @@ Start project environments by reading and following the procedure in `/home/tmux
 ## Instructions
 
 1. **Read the routine document** at `/home/tmux/.claude/startup-routine.md`
-2. **Read the project registry** at `/home/tmux/registry/projects.json`
-3. **Interpret the request** — pull out which projects are wanted and what (if anything) should be launched in them
-4. **Phase 1: build all terminals** for every resolved project, in the order the user listed them, and finish that phase completely before running anything
-5. **Phase 2: launch only what was asked for** — skip entirely if the request was terminals only
-6. **Report progress** using status emojis as each project completes
+2. **Phase 0: run the preflight check** from the routine. If it fails, stop, report the failure, and tell Human to restart WSL. Never attempt a repair.
+3. **Read the project registry** at `/home/tmux/registry/projects.json`
+4. **Interpret the request** — pull out which projects are wanted and what (if anything) should be launched in them
+5. **Phase 1: build all terminals** for every resolved project, in the order the user listed them, and finish that phase completely before running anything
+6. **Phase 2: launch only what was asked for** — skip entirely if the request was terminals only
+7. **Report progress** using status emojis as each project completes
 
 ## Arguments
 

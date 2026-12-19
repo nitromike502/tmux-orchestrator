@@ -56,6 +56,25 @@ If no projects are named at all, list the available projects from the registry a
 
 ---
 
+## Phase 0: Preflight Check (Always, Before Anything Else)
+
+Run this before reading the request any further, building terminals, or touching any pane. It confirms the tmux server is healthy for the whole session, not just for this command.
+
+```bash
+echo "systemd: $(systemctl is-system-running)"                       # want: running (degraded is acceptable)
+S="${TMUX%%,*}"; test -S "$S" && echo "socket: ok ($S)" || echo "socket: MISSING ($S)"
+tmux list-sessions >/dev/null 2>&1 && echo "server: reachable" || echo "server: UNREACHABLE"
+P=$(tmux display-message -p '#{pid}' 2>/dev/null); grep Umask /proc/$P/status 2>/dev/null   # want: 0022
+```
+
+**Pass** = systemd is `running` (or `degraded`), the socket exists, the server is reachable, and the server's umask is `0022`. Report one ✅ line and continue to Phase 1.
+
+**If systemd reports `starting` or `initializing`**, boot hasn't finished, and late boot steps can still clean `/tmp` (which deletes the tmux socket). Re-check every minute or less until it reports `running`, then run the full check again.
+
+**On any other failure: STOP.** Report which check failed and tell Human to restart WSL (`wsl --shutdown` from Windows), then run `/startup` again. **Do NOT try to repair it**: no `mkdir /tmp/tmux-1000`, no `kill -USR1`, no per-pane `umask` fixes. A repaired server still breaks every agent and window created afterward until the next reboot. (On 2026-12-07, a `kill -USR1` sent while `/tmp/tmux-1000` was missing left the server's umask stuck at `0117`. Every new pane inherited it, which broke DDEV and other agents.)
+
+---
+
 ## Phase 1: Build All Terminals (Always)
 
 **This phase runs first and completes fully before anything is launched in any pane.**
