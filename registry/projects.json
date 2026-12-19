@@ -73,7 +73,7 @@
         "duke"
       ],
       "path": "/home/duke/httpdocs",
-      "description": "Duke Energy project. Single 'duke' session with 7 windows: docs, frontend, httpdocs (Laravel API), dev-machine, duke-energy-marketplace, docs-viewer, infrastructure",
+      "description": "Duke Energy project. Single 'duke' session with 8 windows: docs, frontend, httpdocs (Laravel API), dev-machine, duke-energy-marketplace, docs-viewer, infrastructure, presentation",
       "type": "laravel",
       "session_name": "duke",
       "services": [
@@ -110,6 +110,10 @@
           "name": "infrastructure",
           "path": "/home/duke/infrastructure",
           "description": "Infrastructure repo (CodeCommit: duke-energy-infrastructure)"
+        },
+        {
+          "name": "presentation",
+          "path": "/home/duke/presentation"
         }
       ]
     },
@@ -149,11 +153,24 @@
       "type": "node",
       "session_name": "harvest-mcp",
       "services": []
+    },
+    {
+      "name": "Wolfenstein",
+      "aliases": [
+        "wolfenstein",
+        "wolf",
+        "iron-bunker"
+      ],
+      "path": "/home/wolfenstein/game",
+      "description": "Iron Bunker: browser raycasting FPS (Vite + TypeScript). Dev server: npm run dev (localhost:5173)",
+      "type": "node",
+      "session_name": "wolfenstein",
+      "services": []
     }
   ],
   "metadata": {
     "created": "2026-01-20",
-    "last_updated": "2026-10-09",
+    "last_updated": "2026-11-23",
     "ddev_recovery": "If ddev start fails, run 'ddev restart' to resolve container conflicts",
     "session_ordering": "Ctrl+b s / Ctrl+b w are bound to 'choose-tree -O index' in ~/.tmux.conf, so sessions display in creation order and windows in index order. Create sessions and windows in the exact order the user lists them at startup - that order is what they will see in the chooser."
   }
